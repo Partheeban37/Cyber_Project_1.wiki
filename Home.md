@@ -1,14 +1,13 @@
 # Project Log — BeEF Hooking Lab (Step-by-step)
 ---
 
-## Summary (one-line)
+## Summary
 Installed Apache → created and hosted `index.html` → installed and launched BeEF → added BeEF hook to `index.html` → opened the page in victim browser → observed hooked browser in BeEF UI → executed a social-engineering module (fake FB login).
 
 ---
 
 ## Lab Notes: environment
 - Attacker VM IP used in this log: `10.161.248.133` (use your lab IP instead)
-- Files / screenshots in my environment: `docs/images/Screenshot_11-Sep_20-04-51_9134.png`, `docs/images/Screenshot_11-Sep_20-05-22_31586.png`, `docs/images/Screenshot_11-Sep_20-06-47_12088.png`
 
 ---
 
@@ -27,7 +26,7 @@ sudo systemctl status apache2
 
 **What I saw (evidence):** Apache service active and responding.
 
-**Screenshot:** `docs/images/Screenshot_11-Sep_20-04-51_9134.png`
+**Screenshot:** `<img width="1920" height="1080" alt="Screenshot_11-Sep_20-18-04_2990" src="https://github.com/user-attachments/assets/1982d10a-b20f-4dea-856c-45d062dd72c4" />`
 
 **Notes / next:** copied `index.html` to `/var/www/html/index.html` and adjusted file ownership so Apache could serve it.
 
