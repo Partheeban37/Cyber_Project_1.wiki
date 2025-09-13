@@ -1,4 +1,4 @@
-# Project Log — BeEF Hooking Lab (Step-by-step)
+# Project — BeEF Hooking Lab (Step-by-step)
 ---
 
 ## Summary
@@ -22,13 +22,11 @@ sudo systemctl enable --now apache2
 sudo systemctl status apache2
 ```
 
-**What I expected:** Apache2 service started and serving files from `/var/www/html`.
+ Apache2 service started and serving files from `/var/www/html`.
+![1](https://github.com/user-attachments/assets/062c5ef1-5c77-463e-9434-34f0687f2053)
+![2](https://github.com/user-attachments/assets/03e044e7-05fe-4c33-9f65-612808979878)
 
-**What I saw (evidence):** Apache service active and responding.
-
-**Screenshot:** `<img width="1920" height="1080" alt="Screenshot_11-Sep_20-18-04_2990" src="https://github.com/user-attachments/assets/1982d10a-b20f-4dea-856c-45d062dd72c4" />`
-
-**Notes / next:** copied `index.html` to `/var/www/html/index.html` and adjusted file ownership so Apache could serve it.
+**next:** copied `index.html` to `/var/www/html/index.html` and adjusted file ownership so Apache could serve it.
 
 ```bash
 sudo cp index.html /var/www/html/index.html
@@ -36,10 +34,11 @@ sudo chown www-data:www-data /var/www/html/index.html
 # Verify from attacker host
 curl -I http://10.161.248.133/
 ```
+![3](https://github.com/user-attachments/assets/24ad3767-2efc-4ecc-a59b-21d94483e188)
 
 ---
 
-### Step 2 — Create `index.html` (landing page)
+### Step 2 — Create `index.html`
 **What I created:** A dark-themed landing page named `index.html` (this page will later include the BeEF hook). The initial test page simply confirmed Apache serving HTML correctly.
 
 **File placed at:** `/var/www/html/index.html`
@@ -52,33 +51,17 @@ sudo nano /var/www/html/index.html
 sudo chown www-data:www-data /var/www/html/index.html
 ```
 
-**What I verified:** Accessing `http://10.161.248.133/` from the victim browser shows the landing page.
+Accessing `http://10.161.248.133/` from the victim browser shows the web page.
 
-**Screenshot:** `docs/images/Screenshot_11-Sep_20-04-51_9134.png` (same screenshot shows landing page served)
+![4](https://github.com/user-attachments/assets/bd709cce-eb66-47b3-9b56-6bd9deede1ef)
 
 ---
 
 ### Step 3 — Install BeEF (Browser Exploitation Framework)
 **Commands used (from source):**
 ```bash
-cd /opt
-sudo git clone https://github.com/beefproject/beef.git
-cd beef
-sudo gem install bundler
-sudo bundle install
+sudo apt install beef-xss
 ```
-
-If `bundle install` fails, I used:
-```bash
-sudo apt install -y ruby-dev build-essential libsqlite3-dev zlib1g-dev
-sudo bundle install
-```
-
-**What I configured:** Edited `config.yaml` to set `beef.http_host: "0.0.0.0"` and `beef.http_port: "3000"`, and `beef.public: "http://10.161.248.133:3000"`.
-
-**What I expected:** BeEF listens on port 3000 and UI is accessible at `http://10.161.248.133:3000/ui/panel`.
-
-**Notes:** On Kali, you can also install the `beef-xss` package and start via systemd.
 
 ---
 
